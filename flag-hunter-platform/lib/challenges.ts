@@ -1,0 +1,12 @@
+export type Challenge = {
+  slug: string; title: string; category: string; difficulty: "Easy"|"Medium"|"Hard";
+  points: number; summary: string; lesson: string; hint: string; fix: string;
+};
+export const challenges: Challenge[] = [
+ {slug:"source-trail",title:"Source Trail",category:"Web Recon",difficulty:"Easy",points:100,summary:"اعثر على معلومة تدريبية مخفية في تعليق مصدر الصفحة.",lesson:"تعليقات HTML قد تكشف ملاحظات المطور أو بيانات لا يفترض نشرها. افحص المصدر في مختبرك فقط.",hint:"فتّش في التعليقات داخل صفحة التحدي الوهمية.",fix:"لا تضع أسراراً أو بيانات حساسة في HTML أو JavaScript المرسل للمتصفح."},
+ {slug:"cookie-crumbs",title:"Cookie Crumbs",category:"Session Security",difficulty:"Easy",points:150,summary:"حل لغز حول خصائص جلسة وهمية وبيانات Cookie.",lesson:"الكوكيز قد تُسرق أو تُعدّل إذا أُهملت خصائص الحماية.",hint:"فكر في HttpOnly و Secure و SameSite.",fix:"استخدم HttpOnly و Secure و SameSite مناسباً، ودوّر معرّفات الجلسات."},
+ {slug:"encoded-note",title:"Encoded Note",category:"Cryptography",difficulty:"Medium",points:200,summary:"فك ترميز رسالة Base64 تدريبية للعثور على الرمز.",lesson:"Base64 ترميز وليس تشفيراً؛ لا يحمي الأسرار.",hint:"جرّب فك Base64 للنص المعطى في صفحة الدرس.",fix:"استخدم تشفيراً موثوقاً عند الحاجة للسرية، ولا تعتبر الترميز حماية."},
+ {slug:"access-maze",title:"Access Maze",category:"Access Control",difficulty:"Medium",points:250,summary:"اكتشف خطأً مفاهيمياً في صلاحيات الوصول ضمن بيانات تجريبية.",lesson:"IDOR يحدث عندما يعتمد الخادم على معرّف يرسله المستخدم دون التحقق من ملكيته.",hint:"السؤال المهم: هل يتحقق الخادم من ملكية المورد لكل طلب؟",fix:"تحقق من الصلاحيات على الخادم لكل مورد، ولا تعتمد على إخفاء الأزرار."},
+ {slug:"query-logic",title:"Query Logic",category:"Injection",difficulty:"Hard",points:300,summary:"تعرّف على سبب خطورة بناء استعلامات SQL بدمج النصوص.",lesson:"SQL Injection ينتج عن إدخال غير موثوق ضمن استعلام ديناميكي.",hint:"قارن بين دمج النصوص والاستعلامات المعلّمة Parameters.",fix:"استخدم الاستعلامات المعلّمة وطبقة ORM آمنة، مع أقل صلاحيات لقاعدة البيانات."},
+ {slug:"script-reflection",title:"Script Reflection",category:"Cross-Site Scripting",difficulty:"Hard",points:350,summary:"تعرف على سياقات إخراج النص وكيف تمنع تنفيذ HTML غير موثوق.",lesson:"XSS يحدث عندما يعرض التطبيق مدخلات المستخدم في سياق قابل للتنفيذ دون ترميز مناسب.",hint:"فكر في output encoding و textContent.",fix:"رمّز المخرجات حسب السياق، استخدم textContent، وفعّل CSP كطبقة إضافية."}
+];
